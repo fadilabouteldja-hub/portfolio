@@ -17,7 +17,20 @@ m = (al>128).astype(np.uint8)
 cs,_ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 c = max(cs, key=cv2.contourArea)
 hull = np.zeros_like(m); cv2.fillPoly(hull, [cv2.convexHull(c)], 255)
-hull = cv2.erode(hull, np.ones((3,3),np.uint8), 1)
+comp = np.zeros_like(m); cv2.drawContours(comp, [c], -1, 1, -1)
+widths = comp.sum(1); yw = int(np.argmax(widths))
+xs = np.where(comp[yw])[0]; x0, x1 = xs.min(), xs.max(); cx = (x0+x1)/2; ra = (x1-x0)/2
+bs = []
+for x in range(int(x0), int(x1)+1):
+    t = abs(x-cx)/ra
+    if 0.55 < t < 0.95:
+        col = np.where(comp[:, x])[0]
+        if len(col): bs.append((yw - col.min())/np.sqrt(1-t*t))
+rb = float(np.percentile(bs, 30)) if bs else ra*0.3
+shape = hull.copy(); shape[:yw] = 0              # bowl body below the rim line
+cv2.ellipse(shape, (int(cx), yw), (int(ra), int(rb)), 0, 0, 360, 255, -1)  # rim
+shape = cv2.erode(shape, np.ones((3,3),np.uint8), 1)
+hull = np.maximum(shape, (al>128).astype(np.uint8)*255)   # keep content poking above rim
 hull = cv2.GaussianBlur(hull, (5,5), 0)
 a[...,3] = hull
 cut = Image.fromarray(a)
