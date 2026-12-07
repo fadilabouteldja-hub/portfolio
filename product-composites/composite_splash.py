@@ -27,18 +27,29 @@ def cut(img):
             if len(col): bs.append((yw-col.min())/np.sqrt(1-t*t))
     rb = float(np.percentile(bs, 30)) if bs else ra*0.3
     global LAST_RATIO; LAST_RATIO = rb/ra
-    # on light studio backgrounds, find the faint back-rim line directly above the cup centre
-    g = cv2.GaussianBlur(rgb.mean(2), (0, 0), 1.5); Hh = g.shape[0]
+    # on light studio backgrounds, trace the rim's outer edge and fit an exact ellipse to it
+    g = cv2.GaussianBlur(rgb.mean(2), (0, 0), 1.5); Hh, Ww = g.shape
     bgv = np.median(g[int(Hh*0.15):int(Hh*0.25), int(cx)-100:int(cx)+100])
     if bgv > 200:
-        y_start = max(0, int(yw - 1.2*ra))
-        tops = []
-        for x in range(int(cx)-80, int(cx)+81, 10):
-            hit = np.where(np.abs(g[y_start:yw, x]-bgv) > 10)[0]
-            if len(hit): tops.append(y_start + hit[0])
-        if tops: rb = max(rb, yw - float(np.median(tops)) - 2)
+        diff = np.abs(g - bgv) > 10
+        y_start = max(0, int(yw - 1.2*ra)); pts = []
+        for x in range(int(cx-0.9*ra), int(cx+0.9*ra), 6):          # top edge
+            hit = np.where(diff[y_start:yw, x])[0]
+            if len(hit): pts.append((x, y_start+hit[0]))
+        lo, hi = max(0, int(cx-1.15*ra)), min(Ww, int(cx+1.15*ra))
+        for y in range(y_start, yw+1, 6):                             # left / right edges
+            row = np.where(diff[y, lo:hi])[0]
+            if len(row): pts += [(lo+row[0], y), (lo+row[-1], y)]
+        pts = np.array(pts, np.float32)
+        if len(pts) > 20:
+            (ex, ey), (ew, eh), ang = cv2.fitEllipse(pts)
+            if abs(ang-90) < 15 or abs(ang) < 15 or abs(ang-180) < 15:
+                a2, b2 = (max(ew, eh)/2, min(ew, eh)/2)
+                cx, yw, ra, rb = ex, int(round(ey)), a2, b2
     shape = hull.copy(); shape[:yw] = 0
     cv2.ellipse(shape, (int(cx), yw), (int(ra), int(rb)), 0, 0, 360, 255, -1)
+    sc, _ = cv2.findContours((shape > 0).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    shape = np.zeros_like(shape); cv2.fillPoly(shape, [cv2.convexHull(np.vstack(sc))], 255)  # cup is convex: no notches
     shape = cv2.erode(shape, np.ones((3,3), np.uint8), 1)
     alpha = np.maximum(shape, (al > 128).astype(np.uint8)*255)
     alpha = cv2.GaussianBlur(alpha, (5,5), 0)
@@ -50,9 +61,9 @@ def bbox(m):
 def fit(rgba, shape, refbox, size):
     """scale/translate so the cup shape matches the reference cup box"""
     x0, y0, x1, y1 = bbox(shape); rx0, ry0, rx1, ry1 = refbox
-    s = (rx1-rx0)/(x1-x0)
-    tx = rx0 - x0*s; ty = ry1 - y1*s          # align left edge + bottom
-    M = np.float32([[s, 0, tx], [0, s, ty]])
+    sx = (rx1-rx0)/(x1-x0); sy = (ry1-ry0)/(y1-y0)   # stretch so every cup has the exact reference shape
+    tx = rx0 - x0*sx; ty = ry0 - y0*sy
+    M = np.float32([[sx, 0, tx], [0, sy, ty]])
     W, H = size
     out = cv2.warpAffine(rgba, M, (W, H), flags=cv2.INTER_LANCZOS4, borderValue=(0,0,0,0))
     sh = cv2.warpAffine(shape, M, (W, H), flags=cv2.INTER_LINEAR)
