@@ -1,0 +1,21 @@
+{
+  "name": "belaban-cloud-cake-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram Reels teasers for Belaban's Cloud Cake (كيكة الغيمة)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:video1": "remotion render Video1-TheCloud out/video1.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
