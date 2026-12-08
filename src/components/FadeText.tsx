@@ -4,7 +4,6 @@ import { COLORS, cairo, softInOut } from "../theme";
 
 type Props = {
   text: string;
-  /** frame the fade-in starts */
   start: number;
   /** frame the fade-out ends; omit to stay until the end */
   end?: number;
@@ -14,18 +13,18 @@ type Props = {
   color?: string;
 };
 
-// Right-to-left Cairo Bold line that fades and drifts up a few pixels.
+// Crisp right-to-left Cairo Bold line, revealed by a soft wipe from the right.
 export const FadeText: React.FC<Props> = ({
   text,
   start,
   end,
-  fadeFrames = 30,
+  fadeFrames = 36,
   top,
-  fontSize = 78,
+  fontSize = 84,
   color = COLORS.white,
 }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [start, start + fadeFrames], [0, 1], {
+  const reveal = interpolate(frame, [start, start + fadeFrames * 1.4], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: softInOut,
@@ -38,8 +37,11 @@ export const FadeText: React.FC<Props> = ({
           extrapolateRight: "clamp",
           easing: softInOut,
         });
-  const opacity = Math.min(fadeIn, fadeOut);
-  if (opacity <= 0) return null;
+  if (reveal <= 0 || fadeOut <= 0) return null;
+
+  // RTL wipe: the mask's opaque part grows from right to left
+  const edge = reveal * 140 - 20; // %
+  const mask = `linear-gradient(to left, #000 ${edge - 20}%, transparent ${edge + 10}%)`;
 
   return (
     <div
@@ -47,19 +49,20 @@ export const FadeText: React.FC<Props> = ({
       lang="ar"
       style={{
         position: "absolute",
-        left: 60,
-        right: 60,
+        left: 50,
+        right: 50,
         top,
         textAlign: "center",
         fontFamily: `${cairo}, "Noto Color Emoji", sans-serif`,
         fontWeight: 700,
         fontSize,
-        lineHeight: 1.4,
+        lineHeight: 1.45,
         color,
-        opacity,
-        transform: `translateY(${(1 - fadeIn) * 18}px)`,
-        filter: `blur(${(1 - opacity) * 6}px)`,
-        textShadow: "0 0 40px rgba(255,248,231,0.25)",
+        opacity: fadeOut * interpolate(reveal, [0, 0.4], [0, 1], { extrapolateRight: "clamp" }),
+        transform: `translateY(${(1 - reveal) * 16}px)`,
+        WebkitMaskImage: mask,
+        maskImage: mask,
+        textShadow: "0 2px 18px rgba(5,15,52,0.55), 0 0 42px rgba(255,248,231,0.22)",
       }}
     >
       {text}

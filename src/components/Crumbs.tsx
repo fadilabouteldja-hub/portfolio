@@ -1,11 +1,12 @@
 import React from "react";
-import { interpolate, random, useCurrentFrame } from "remotion";
-import { COLORS, VIDEO, softInOut } from "../theme";
+import { Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
+import { VIDEO, softInOut } from "../theme";
 
-// A few small dark-brown crumbs falling slowly, with a gentle sway.
-export const Crumbs: React.FC<{ start: number; count?: number; seed?: string }> = ({
+// Dark chocolate-cookie crumbs falling slowly, with powdered-sugar dust.
+export const Crumbs: React.FC<{ start: number; count?: number; sugar?: number; seed?: string }> = ({
   start,
-  count = 12,
+  count = 14,
+  sugar = 40,
   seed = "crumbs",
 }) => {
   const frame = useCurrentFrame();
@@ -14,38 +15,56 @@ export const Crumbs: React.FC<{ start: number; count?: number; seed?: string }> 
 
   return (
     <>
-      {new Array(count).fill(0).map((_, i) => {
-        const r = (k: string) => random(`${seed}-${i}-${k}`);
-        const delay = r("delay") * 90; // staggered over 3s
-        const local = t - delay;
+      {new Array(sugar).fill(0).map((_, i) => {
+        const r = (k: string) => random(`${seed}-sugar-${i}-${k}`);
+        const local = t - r("d") * 120;
         if (local < 0) return null;
-        const size = 8 + r("size") * 14;
-        const x = 120 + r("x") * (VIDEO.width - 240);
-        const speed = 2.2 + r("speed") * 2.2; // px per frame: slow
-        const y = -40 + local * speed;
-        const sway = Math.sin(local / (40 + r("sw") * 30) + r("ph") * 6) * (14 + r("amp") * 18);
-        const rot = r("rot0") * 360 + local * (r("rs") - 0.5) * 1.6;
-        const opacity = interpolate(local, [0, 30], [0, 0.95], {
-          extrapolateRight: "clamp",
-          easing: softInOut,
-        });
-        // irregular crumb shape
-        const br = `${40 + r("a") * 30}% ${50 + r("b") * 30}% ${40 + r("c") * 30}% ${50 + r("d") * 30}% / ${45 + r("e") * 30}% ${40 + r("f") * 30}% ${55 + r("g") * 25}% ${45 + r("h") * 30}%`;
+        const size = 2 + r("s") * 3.5;
+        const x = 80 + r("x") * (VIDEO.width - 160) + Math.sin(local / (35 + r("w") * 25) + i) * 22;
+        const y = -20 + local * (0.9 + r("v") * 1.1);
+        const op = interpolate(local, [0, 40], [0, 0.85], { extrapolateRight: "clamp" });
         return (
           <div
+            key={`s${i}`}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: size,
+              height: size,
+              borderRadius: "50%",
+              background: "#FFFFFF",
+              opacity: op * (0.5 + 0.5 * Math.sin(local / 12 + i) ** 2),
+              boxShadow: "0 0 6px rgba(255,255,255,0.7)",
+            }}
+          />
+        );
+      })}
+      {new Array(count).fill(0).map((_, i) => {
+        const r = (k: string) => random(`${seed}-${i}-${k}`);
+        const local = t - r("delay") * 100;
+        if (local < 0) return null;
+        const near = r("near") > 0.8; // a couple of larger crumbs closer to camera
+        const size = near ? 56 + r("s") * 20 : 18 + r("s") * 22;
+        const x = 100 + r("x") * (VIDEO.width - 200);
+        const speed = (near ? 3.6 : 2.0) + r("v") * 1.6;
+        const y = -size + local * speed;
+        const sway = Math.sin(local / (45 + r("sw") * 30) + r("ph") * 6) * (12 + r("amp") * 16);
+        const rot = r("r0") * 360 + local * (r("rs") - 0.5) * 1.4;
+        const opacity = interpolate(local, [0, 24], [0, 1], { extrapolateRight: "clamp", easing: softInOut });
+        return (
+          <Img
             key={i}
+            src={staticFile(`assets/crumb-${i % 6}.png`)}
             style={{
               position: "absolute",
               left: x + sway,
               top: y,
               width: size,
-              height: size * (0.75 + r("ar") * 0.4),
-              borderRadius: br,
-              background: `radial-gradient(circle at 35% 30%, #6B4530, ${COLORS.crumb} 70%)`,
+              height: size,
               transform: `rotate(${rot}deg)`,
               opacity,
-              filter: `blur(${r("blur") < 0.3 ? 1.5 : 0.4}px)`,
-              boxShadow: "0 2px 6px rgba(0,0,0,0.25)",
+              filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.35))",
             }}
           />
         );
