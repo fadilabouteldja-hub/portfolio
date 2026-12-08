@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Background } from "../components/Background";
 import { Crumbs } from "../components/Crumbs";
 import { FadeText } from "../components/FadeText";
@@ -14,7 +14,7 @@ const CLOUD_H = CLOUD_W * (1300 / 2000);
 
 // Video 1: "The Cloud"
 // 0-7s   a cloud drifts in from the left and breathes
-// 7-14s  slow camera push into the cloud; velvety cream surface appears
+// 7-14s  slow camera push into the cloud; a glossy cream swirl appears
 // 14-20s fade back to navy, cookie crumbs + sugar dust fall, "قريباً" + logo
 export const Video1TheCloud: React.FC = () => {
   const frame = useCurrentFrame();
@@ -43,7 +43,7 @@ export const Video1TheCloud: React.FC = () => {
 
   const whiteFill = interpolate(frame, [sec(9.6), sec(11.8)], [0, 1], ease);
   const creamIn = interpolate(frame, [sec(11.2), sec(13.2)], [0, 1], ease);
-  const creamScale = interpolate(frame, [sec(11.6), sec(15.6)], [1.14, 1.0], ease);
+  const creamScale = interpolate(frame, [sec(11.6), sec(15.6)], [1.2, 1.07], ease);
   const creamY = interpolate(frame, [sec(11.6), sec(15.6)], [40, -30], clamp);
 
   // 14-16s: we drop out of the bottom of the cloud: it lifts away, revealing navy
@@ -140,20 +140,21 @@ export const Video1TheCloud: React.FC = () => {
             />
           )}
 
-          {creamIn > 0 && (
-            <Img
-              src={staticFile("assets/cream.png")}
+          {/* glossy spoon swirl of ivory cream, slowly turning and settling */}
+          <Sequence from={sec(11.2)} durationInFrames={150} layout="none">
+            <AbsoluteFill
               style={{
-                position: "absolute",
-                width: 1300,
-                height: 2300,
-                left: (VIDEO.width - 1300) / 2,
-                top: (VIDEO.height - 2300) / 2 + creamY,
                 opacity: creamIn,
-                transform: `scale(${creamScale})`,
+                transform: `translateY(${creamY}px) scale(${creamScale})`,
               }}
-            />
-          )}
+            >
+              <OffthreadVideo
+                src={staticFile("assets/cream-swirl.mp4")}
+                muted
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </AbsoluteFill>
+          </Sequence>
         </AbsoluteFill>
       )}
 

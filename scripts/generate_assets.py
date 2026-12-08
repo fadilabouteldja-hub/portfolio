@@ -196,6 +196,63 @@ def make_cream(name, w, h, seed):
 make_cream("cream.png", 1300, 2300, 61)
 
 
+# ---------------------------------------------------------------- cream swirl clip
+def make_cream_swirl(name, frames=150, fps=30):
+    """A glossy spoon swirl in thick ivory cream that slowly turns and settles."""
+    import subprocess, tempfile
+    W, H = 1080, 1920
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    wx = fbm(W, H, base=2, octaves=4, seed=5) - 0.5
+    wy = fbm(W, H, base=2, octaves=4, seed=6) - 0.5
+    micro = fbm(W, H, base=90, octaves=2, seed=9) - 0.5
+    fbm_soft = fbm(W, H, base=3, octaves=4, seed=12) - 0.5
+
+    def frame(t):  # t in [0,1]
+        cx, cy = W * 0.52, H * 0.47
+        dx = xx - cx + 70 * wx
+        dy = yy - cy + 70 * wy
+        r = np.sqrt(dx * dx + dy * dy)
+        th = np.arctan2(dy, dx) + t * 0.5
+        # spacing widens outward, like a spoon dragged through thick cream
+        rr = r + 0.00012 * r * r
+        phi = 2 * np.pi * (rr / 135.0) - 2 * th + 3.0 * wx + 2.0 * wy
+        # rounded ridges with sharp creases, like thick cream after a spoon swirl
+        ridge = np.abs(np.sin(phi / 2)) ** 0.8
+        amp = (0.95 - 0.25 * t) * smoothstep(0, 120, r) * (0.25 + 0.75 * np.exp(-r / 650))
+        peak = 0.9 * np.exp(-(r / 70.0) ** 2)  # soft tip where the spoon lifted
+        hgt = ridge * amp + peak + 0.45 * fbm_soft
+        hgt = blur(hgt, 2.0) + 0.004 * micro
+        gy, gx = np.gradient(hgt * 120.0)
+        nl = np.sqrt(gx ** 2 + gy ** 2 + 1)
+        nx, ny, nz = -gx / nl, -gy / nl, 1 / nl
+        L = np.array([-0.35, -0.6, 0.72]); L /= np.linalg.norm(L)
+        diff = np.clip(nx * L[0] + ny * L[1] + nz * L[2], 0, 1)
+        Hh = L + np.array([0, 0, 1.0]); Hh /= np.linalg.norm(Hh)
+        nh = np.clip(nx * Hh[0] + ny * Hh[1] + nz * Hh[2], 0, 1)
+        spec = 0.5 * nh ** 80 + 0.1 * nh ** 14   # glossy highlight + satin sheen
+        ao = smoothstep(0.0, 0.6, ridge)
+        shade = np.clip(0.18 + 0.9 * diff * (0.6 + 0.4 * ao), 0, 1)
+        deep = (226, 212, 182); ivory = (255, 248, 230); light = (255, 253, 247)
+        rgb = np.where(shade[..., None] < 0.75, mix(deep, ivory, shade / 0.75), mix(ivory, light, (shade - 0.75) / 0.25))
+        rgb = rgb + spec[..., None] * 255 * np.array([1, 0.99, 0.95])
+        # gentle vignette for depth
+        v = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2)
+        rgb *= (1 - 0.12 * smoothstep(0.25, 0.75, v))[..., None]
+        return np.clip(rgb, 0, 255).astype(np.uint8)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(frames):
+            Image.fromarray(frame(i / (frames - 1))).save(os.path.join(tmp, f"f{i:04d}.png"))
+        subprocess.run([
+            "ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(tmp, "f%04d.png"),
+            "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p",
+            os.path.join(OUT, name)], check=True)
+    print("wrote", name)
+
+
+make_cream_swirl("cream-swirl.mp4")
+
+
 # ---------------------------------------------------------------- crumbs
 def make_crumb(name, s, seed):
     r = np.random.default_rng(seed)
