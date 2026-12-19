@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV – Amira MOULAY</title>
+<link rel="stylesheet" href="lato.css">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --accent: #1f3a5f; --accent-soft: #e9eef5; --text: #2b2f36; --muted: #5d6673; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: 'Lato', Calibri, Arial, sans-serif; color: var(--text); font-size: 9pt; line-height: 1.36; }
+  .page { display: flex; width: 210mm; height: 297mm; overflow: hidden; }
+
+  /* Barre latérale */
+  aside { width: 68mm; background: var(--accent); color: #fff; padding: 12mm 7mm 8mm 8mm; }
+  .photo { width: 40mm; height: 40mm; border-radius: 50%; margin: 0 auto 9mm; border: 2.5px solid rgba(255,255,255,.85); background: rgba(255,255,255,.08); }
+  aside h2 { font-size: 10.5pt; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; padding-bottom: 2mm; margin: 0 0 3mm; border-bottom: 1px solid rgba(255,255,255,.4); }
+  aside section { margin-bottom: 7.5mm; }
+  .contact li { list-style: none; margin-bottom: 2.6mm; font-size: 9.2pt; }
+  .contact .label { display: block; font-size: 7.6pt; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .lang li { list-style: none; margin-bottom: 3mm; }
+  .lang .row { display: flex; justify-content: space-between; font-size: 9.2pt; }
+  .lang .row b { font-weight: 700; }
+  .lang .lvl { color: rgba(255,255,255,.8); font-size: 8.4pt; }
+  .bar { height: 3px; background: rgba(255,255,255,.22); border-radius: 2px; margin-top: 1.2mm; }
+  .bar span { display: block; height: 100%; background: #fff; border-radius: 2px; }
+  .skills li { list-style: none; position: relative; padding-left: 4mm; margin-bottom: 2.2mm; font-size: 9.1pt; }
+  .skills li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.6mm; height: 1.6mm; background: #fff; border-radius: 50%; }
+
+  /* Contenu principal */
+  main { flex: 1; padding: 12mm 11mm 8mm 10mm; }
+  header { margin-bottom: 5mm; }
+  h1 { font-size: 25pt; font-weight: 300; letter-spacing: 1px; color: var(--accent); line-height: 1.1; }
+  h1 strong { font-weight: 900; }
+  .title { margin-top: 2mm; font-size: 11pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  main h2 { font-size: 11.5pt; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); padding-bottom: 1.6mm; margin-bottom: 2.4mm; border-bottom: 2px solid var(--accent); }
+  main section { margin-bottom: 4.2mm; }
+  .profile { text-align: left; }
+  .item { margin-bottom: 2.4mm; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item-title { font-weight: 700; font-size: 10.2pt; color: var(--text); }
+  .date { flex-shrink: 0; font-size: 8.6pt; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: .4mm 2.2mm; border-radius: 2mm; }
+  .place { color: var(--muted); font-style: italic; font-size: 9.2pt; }
+  .item ul { margin-top: .6mm; }
+  .item ul li { list-style: none; position: relative; padding-left: 4mm; margin-bottom: .3mm; }
+  .item ul li::before { content: ""; position: absolute; left: .4mm; top: 1.75mm; width: 1.4mm; height: 1.4mm; background: var(--accent); border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="photo" aria-label="Emplacement pour photo de profil"></div>
+
+    <section>
+      <h2>Coordonnées</h2>
+      <ul class="contact">
+        <li><span class="label">Téléphone</span>+213 555 47 80 10</li>
+        <li><span class="label">E-mail</span>moulayamira01@gmail.com</li>
+        <li><span class="label">Adresse</span>Oran, Algérie</li>
+        <li><span class="label">Date et lieu de naissance</span>Née le 30/07/2005 à Relizane, Algérie</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Langues</h2>
+      <ul class="lang">
+        <li><div class="row"><b>Arabe</b><span class="lvl">Langue maternelle</span></div><div class="bar"><span style="width:100%"></span></div></li>
+        <li><div class="row"><b>Français</b><span class="lvl">Professionnel (C1)</span></div><div class="bar"><span style="width:88%"></span></div></li>
+        <li><div class="row"><b>Anglais</b><span class="lvl">Professionnel (C1)</span></div><div class="bar"><span style="width:88%"></span></div></li>
+        <li><div class="row"><b>Espagnol</b><span class="lvl">Bon niveau (B1/B2)</span></div><div class="bar"><span style="width:62%"></span></div></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Compétences</h2>
+      <ul class="skills">
+        <li>Traduction écrite et interprétation (AR ⇄ FR ⇄ EN)</li>
+        <li>Traduction audiovisuelle : sous-titrage, doublage, transcription</li>
+        <li>Microsoft Office : Word, Excel, PowerPoint, Outlook</li>
+        <li>Excellent sens du service client et de la communication</li>
+        <li>Enseignement et prise de parole en public</li>
+        <li>Travail en équipe, ponctualité, adaptabilité, sens du détail</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Amira <strong>MOULAY</strong></h1>
+      <div class="title">Traductrice – Interprète · Traduction audiovisuelle</div>
+    </header>
+
+    <section>
+      <h2>Profil</h2>
+      <p class="profile">Traductrice et interprète trilingue (arabe, français, anglais), actuellement en Master&nbsp;2 de traduction audiovisuelle à l’Université d’Oran&nbsp;1. Forte d’expériences dans l’enseignement de l’anglais, en agence de voyage et en service client, je suis organisée, communicative et rigoureuse. Ma sensibilité créative, illustrée par un diplôme en pâtisserie fine française, nourrit mon goût pour l’adaptation et le travail soigné.</p>
+    </section>
+
+    <section>
+      <h2>Formation</h2>
+      <div class="item">
+        <div class="item-head"><span class="item-title">Master 2 en Traduction audiovisuelle (arabe / français / anglais)</span><span class="date">2025 – en cours</span></div>
+        <div class="place">Institut de Traduction, Université d’Oran 1</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="item-title">Licence en Traduction et Interprétation (arabe / français / anglais)</span><span class="date">2024/2025</span></div>
+        <div class="place">Institut de Traduction, Université d’Oran 1</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="item-title">Baccalauréat, filière Langues étrangères</span><span class="date">2022</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Expérience professionnelle</h2>
+      <div class="item">
+        <div class="item-title">Enseignante d’anglais</div>
+        <div class="place">BCW School, Oran</div>
+        <ul>
+          <li>Animer des cours d’anglais adaptés au niveau et aux objectifs de chaque groupe d’apprenants.</li>
+          <li>Concevoir des supports pédagogiques et des exercices de compréhension et d’expression, à l’oral comme à l’écrit.</li>
+          <li>Évaluer la progression des apprenants et leur apporter un accompagnement personnalisé.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-title">Assistante en agence de voyage</div>
+        <div class="place">Vayoo Travel, Oran</div>
+        <ul>
+          <li>Accueillir, conseiller et orienter la clientèle dans le choix de ses voyages et séjours.</li>
+          <li>Préparer les réservations et constituer les dossiers de voyage des clients.</li>
+          <li>Assurer le suivi des demandes par téléphone, par e-mail et en agence.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-title">Coach sportive</div>
+        <div class="place">Dynamo Fitness, Relizane</div>
+        <ul>
+          <li>Encadrer et motiver les adhérents lors de séances d’entraînement individuelles et collectives.</li>
+          <li>Élaborer des programmes sportifs adaptés aux objectifs et à la condition physique de chacun.</li>
+          <li>Veiller au respect des consignes de sécurité et à la bonne exécution des exercices.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-title">Boulangère-pâtissière</div>
+        <div class="place">Le Carré, Relizane</div>
+        <ul>
+          <li>Préparer et façonner des produits de boulangerie et de pâtisserie dans le respect des recettes.</li>
+          <li>Appliquer rigoureusement les règles d’hygiène et de sécurité alimentaire.</li>
+          <li>Participer à la présentation des produits et à l’accueil de la clientèle.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="item">
+        <div class="item-title">Diplôme en Pâtisserie fine française</div>
+        <div class="place">Craouty Baking School (Max Marchand)</div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
