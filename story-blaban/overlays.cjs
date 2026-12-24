@@ -14,10 +14,10 @@ const layers = {
  base: `<div class="grad" style="height:180px;background:linear-gradient(to top,#0B2154 0%,rgba(11,33,84,.72) 38%,rgba(11,33,84,.25) 72%,rgba(11,33,84,0) 100%)"></div>
   <img src="data:image/png;base64,${b64(logo)}" style="position:absolute;top:120px;left:430px;width:220px;filter:drop-shadow(0 3px 5px rgba(11,33,84,.65)) drop-shadow(0 6px 18px rgba(11,33,84,.5))">`,
  text1: `<div class="abs sh" data-t style="top:300px;font-weight:800;font-size:92px;line-height:1.25">اللحظة اللي كلنا<br>نستناوها…</div>`,
- text2: `<div class="abs sh" data-t style="top:1300px;font-weight:800;line-height:1.25"><div style="font-size:92px">غرقانة شوكولاتة</div><div style="font-size:58px;font-weight:700">على طريقة مملكة الحلو بلبن</div></div>`,
+ text2: `<div class="abs sh" data-t style="top:1262px;font-weight:800;line-height:1.25"><div style="font-size:124px;line-height:1.15">كيكة أحمد</div><div style="font-size:56px;font-weight:700">غرقانة شوكولاتة<br>على طريقة مملكة الحلو بلبن</div></div>`,
  ctabg: `<div class="grad" style="height:860px;background:linear-gradient(to top,#0B2154 0%,#0B2154 38%,rgba(11,33,84,.9) 58%,rgba(11,33,84,.45) 78%,rgba(11,33,84,.12) 92%,rgba(11,33,84,0) 100%)"></div>`,
  cta: `<div class="abs" data-t style="top:1262px;display:flex;flex-direction:column;align-items:center;gap:14px">
-  <div style="font-weight:600;font-size:42px;line-height:1.3">التوصيل يومياً <bdi dir="ltr">11:00 - 02:00</bdi> • وهران</div>
+  <div style="font-weight:700;font-size:48px;line-height:1.3">التوصيل يومياً من 11 حتى 2 صباحاً • وهران</div>
   <div dir="ltr" style="display:flex;align-items:center;gap:20px;font-weight:800;font-size:88px;line-height:1;letter-spacing:1px">
    <svg width="68" height="68" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span style="padding-top:12px">0793722221</span></div>
   <div style="margin-top:8px;background:#1245A8;border-radius:99px;padding:18px 74px 12px;font-weight:800;font-size:52px;line-height:1.2;box-shadow:0 8px 26px rgba(0,0,0,.28)">اطلبوا الآن</div></div>`};
