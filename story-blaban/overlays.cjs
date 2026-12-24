@@ -14,7 +14,7 @@ const layers = {
  base: `<div class="grad" style="height:180px;background:linear-gradient(to top,#0B2154 0%,rgba(11,33,84,.72) 38%,rgba(11,33,84,.25) 72%,rgba(11,33,84,0) 100%)"></div>
   <img src="data:image/png;base64,${b64(logo)}" style="position:absolute;top:120px;left:430px;width:220px;filter:drop-shadow(0 3px 5px rgba(11,33,84,.65)) drop-shadow(0 6px 18px rgba(11,33,84,.5))">`,
  text1: `<div class="abs sh" data-t style="top:300px;font-weight:800;font-size:92px;line-height:1.25">اللحظة اللي كلنا<br>نستناوها…</div>`,
- text2: `<div class="abs sh" data-t style="top:1262px;font-weight:800;line-height:1.25"><div style="font-size:124px;line-height:1.15">كيكة أحمد</div><div style="font-size:56px;font-weight:700">غرقانة شوكولاتة<br>على طريقة مملكة الحلو بلبن</div></div>`,
+ text2: `<div class="abs sh" data-t style="top:1262px;font-weight:800;line-height:1.25"><div style="font-size:124px;line-height:1.15">ماتيلدا كيك</div><div style="font-size:56px;font-weight:700">غرقانة شوكولاتة<br>على طريقة مملكة الحلو بلبن</div></div>`,
  ctabg: `<div class="grad" style="height:860px;background:linear-gradient(to top,#0B2154 0%,#0B2154 38%,rgba(11,33,84,.9) 58%,rgba(11,33,84,.45) 78%,rgba(11,33,84,.12) 92%,rgba(11,33,84,0) 100%)"></div>`,
  cta: `<div class="abs" data-t style="top:1262px;display:flex;flex-direction:column;align-items:center;gap:14px">
   <div style="font-weight:700;font-size:48px;line-height:1.3">التوصيل يومياً من 11 حتى 2 صباحاً • وهران</div>
